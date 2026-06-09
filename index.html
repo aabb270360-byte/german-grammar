@@ -1,0 +1,574 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>German Grammar Guide</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, -apple-system, sans-serif; background: #f7f6f2; color: #1a1a1a; min-height: 100vh; }
+
+  .app { display: flex; min-height: 100vh; }
+
+  /* Sidebar */
+  .sidebar { width: 240px; background: #1c1c1e; padding: 1.5rem 0; flex-shrink: 0; position: sticky; top: 0; height: 100vh; overflow-y: auto; }
+  .sidebar-title { color: #f5f5f0; font-size: 13px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 0 1.25rem 1rem; border-bottom: 0.5px solid #333; margin-bottom: 0.75rem; }
+  .nav-group { margin-bottom: 0.25rem; }
+  .nav-group-label { color: #888; font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; padding: 0.6rem 1.25rem 0.3rem; }
+  .nav-item { display: block; padding: 0.45rem 1.25rem; font-size: 13.5px; color: #ccc; cursor: pointer; border-left: 2px solid transparent; transition: all 0.15s; }
+  .nav-item:hover { color: #f5f5f0; background: #2a2a2c; }
+  .nav-item.active { color: #f5f5f0; border-left-color: #7c6fe0; background: #2a2a2c; }
+
+  /* Main content */
+  .main { flex: 1; padding: 2.5rem 3rem; max-width: 820px; }
+
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .section-eyebrow { font-size: 12px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #7c6fe0; margin-bottom: 0.5rem; }
+  .section-title { font-size: 28px; font-weight: 600; color: #1a1a1a; margin-bottom: 0.5rem; line-height: 1.25; }
+  .section-subtitle { font-size: 15px; color: #666; margin-bottom: 2rem; line-height: 1.6; }
+
+  /* Cards */
+  .card { background: #fff; border: 0.5px solid #e0ddd6; border-radius: 12px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+  .card-title { font-size: 14px; font-weight: 600; color: #1a1a1a; margin-bottom: 0.75rem; }
+  .card-body { font-size: 14px; color: #444; line-height: 1.7; }
+
+  /* Tables */
+  table { width: 100%; border-collapse: collapse; font-size: 14px; }
+  th { background: #f7f6f2; font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #888; padding: 0.6rem 1rem; text-align: left; border-bottom: 1px solid #e0ddd6; }
+  td { padding: 0.7rem 1rem; border-bottom: 0.5px solid #f0ede8; color: #333; vertical-align: top; }
+  tr:last-child td { border-bottom: none; }
+  .highlight-row td { background: #f0eeff; color: #3d2f99; font-weight: 500; }
+
+  /* Example blocks */
+  .example { background: #f7f6f2; border-left: 3px solid #7c6fe0; border-radius: 0 8px 8px 0; padding: 0.75rem 1rem; margin: 0.75rem 0; font-size: 14px; }
+  .example .de { font-weight: 600; color: #1a1a1a; margin-bottom: 3px; }
+  .example .en { color: #666; font-size: 13px; }
+
+  /* Tags */
+  .tag { display: inline-block; font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 4px; margin: 2px; }
+  .tag-purple { background: #ece9ff; color: #3d2f99; }
+  .tag-green { background: #e6f4ea; color: #1a6632; }
+  .tag-amber { background: #fef3e2; color: #7a4800; }
+  .tag-red { background: #fde8e8; color: #8b1a1a; }
+  .tag-blue { background: #e6f0fb; color: #1a3f7a; }
+
+  /* Pill navigation for cases */
+  .pill-nav { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 1.25rem; }
+  .pill { padding: 6px 16px; border-radius: 20px; font-size: 13px; font-weight: 500; cursor: pointer; border: 1px solid #e0ddd6; background: #fff; color: #555; transition: all 0.15s; }
+  .pill.active { background: #7c6fe0; color: #fff; border-color: #7c6fe0; }
+
+  .sub-section { display: none; }
+  .sub-section.active { display: block; }
+
+  /* Tip box */
+  .tip { background: #fffbec; border: 0.5px solid #f0d080; border-radius: 8px; padding: 0.875rem 1.1rem; margin: 1rem 0; font-size: 13.5px; color: #5a4000; line-height: 1.6; }
+  .tip strong { color: #3a2800; }
+
+  /* Verb ending grid */
+  .endings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  @media (max-width: 600px) { .endings-grid { grid-template-columns: 1fr; } .main { padding: 1.5rem; } .sidebar { display: none; } }
+
+  /* Mobile toggle */
+  .mobile-menu-btn { display: none; position: fixed; bottom: 1.5rem; right: 1.5rem; background: #7c6fe0; color: #fff; border: none; border-radius: 50%; width: 48px; height: 48px; font-size: 22px; cursor: pointer; z-index: 100; }
+  @media (max-width: 600px) { .mobile-menu-btn { display: flex; align-items: center; justify-content: center; } }
+</style>
+</head>
+<body>
+<div class="app">
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-title">German Grammar</div>
+
+    <div class="nav-group">
+      <div class="nav-group-label">Cases</div>
+      <div class="nav-item active" onclick="show('cases')">The 4 Cases</div>
+      <div class="nav-item" onclick="show('abbreviations')">Abbreviations</div>
+      <div class="nav-item" onclick="show('acc-prep')">Accusative Prepositions</div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-label">Verbs</div>
+      <div class="nav-item" onclick="show('past-participle')">Past Participle</div>
+      <div class="nav-item" onclick="show('conj-regular')">Conjugated Regular Verbs</div>
+      <div class="nav-item" onclick="show('sein-present')">Sein (Present tense)</div>
+      <div class="nav-item" onclick="show('haben-irreg')">Haben (irregular)</div>
+      <div class="nav-item" onclick="show('perfekt')">Perfekt Tense</div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-label">Adjectives</div>
+      <div class="nav-item" onclick="show('comparative')">Comparative &amp; Superlative</div>
+      <div class="nav-item" onclick="show('possessive')">Possessive Adjectives</div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-label">Modal Verbs</div>
+      <div class="nav-item" onclick="show('modal-inf')">Modal (infinitive)</div>
+      <div class="nav-item" onclick="show('modal-imperf')">Modal verb imperfekt</div>
+    </div>
+
+    <div class="nav-group">
+      <div class="nav-group-label">Conditional</div>
+      <div class="nav-item" onclick="show('cond-werden')">Conditional — werden</div>
+      <div class="nav-item" onclick="show('cond-haben-sein')">Conditional — haben &amp; sein</div>
+      <div class="nav-item" onclick="show('cond-perfect')">Conditional perfect</div>
+      <div class="nav-item" onclick="show('more-conditional')">More conditional</div>
+    </div>
+  </nav>
+
+  <main class="main">
+
+    <!-- THE 4 CASES -->
+    <div id="sec-cases" class="section active">
+      <div class="section-eyebrow">Foundation</div>
+      <div class="section-title">The 4 Cases</div>
+      <div class="section-subtitle">Cases tell you what role a noun plays in a sentence — who is doing, receiving, or being given something.</div>
+
+      <div class="pill-nav">
+        <div class="pill active" onclick="showSub('cases','nom')">Nominative</div>
+        <div class="pill" onclick="showSub('cases','acc')">Accusative</div>
+        <div class="pill" onclick="showSub('cases','dat')">Dative</div>
+        <div class="pill" onclick="showSub('cases','gen')">Genitive</div>
+      </div>
+
+      <div id="cases-nom" class="sub-section active">
+        <div class="card">
+          <div class="card-title">Nominative — the subject (who is doing the action)</div>
+          <div class="card-body">The nominative is the "default" form. The person or thing doing the verb is always nominative.</div>
+        </div>
+        <div class="example"><div class="de"><span style="color:#7c6fe0">Der</span> Hund bellt.</div><div class="en">The dog barks. (the dog is doing the action)</div></div>
+        <div class="example"><div class="de"><span style="color:#7c6fe0">Eine</span> Frau liest das Buch.</div><div class="en">A woman reads the book.</div></div>
+        <div class="card"><div class="card-title">Article forms in nominative</div>
+          <table><tr><th>Gender</th><th>Definite (the)</th><th>Indefinite (a)</th></tr>
+          <tr><td>Masculine (m)</td><td><strong>der</strong></td><td><strong>ein</strong></td></tr>
+          <tr><td>Feminine (f)</td><td><strong>die</strong></td><td><strong>eine</strong></td></tr>
+          <tr><td>Neuter (n)</td><td><strong>das</strong></td><td><strong>ein</strong></td></tr>
+          <tr><td>Plural</td><td><strong>die</strong></td><td>—</td></tr></table>
+        </div>
+      </div>
+
+      <div id="cases-acc" class="sub-section">
+        <div class="card">
+          <div class="card-title">Accusative — the direct object (what is being acted on)</div>
+          <div class="card-body">Only masculine changes in the accusative. Everything else stays the same as nominative.</div>
+        </div>
+        <div class="example"><div class="de">Ich sehe <span style="color:#7c6fe0">den</span> Hund.</div><div class="en">I see the dog. ("den" not "der" — dog is being seen, not doing anything)</div></div>
+        <div class="example"><div class="de">Sie kauft <span style="color:#7c6fe0">einen</span> Apfel.</div><div class="en">She buys an apple.</div></div>
+        <div class="card"><div class="card-title">Article forms in accusative</div>
+          <table><tr><th>Gender</th><th>Definite</th><th>Indefinite</th></tr>
+          <tr class="highlight-row"><td>Masculine (m)</td><td><strong>den</strong> ← changes!</td><td><strong>einen</strong> ← changes!</td></tr>
+          <tr><td>Feminine (f)</td><td>die</td><td>eine</td></tr>
+          <tr><td>Neuter (n)</td><td>das</td><td>ein</td></tr>
+          <tr><td>Plural</td><td>die</td><td>—</td></tr></table>
+        </div>
+        <div class="tip"><strong>Memory trick:</strong> only masculine changes in accusative. Feminine, neuter, and plural are identical to nominative.</div>
+      </div>
+
+      <div id="cases-dat" class="sub-section">
+        <div class="card">
+          <div class="card-title">Dative — the indirect object (to whom / for whom)</div>
+          <div class="card-body">Used after certain prepositions (mit, bei, nach, seit, von, zu, aus, gegenüber) and when something is given/shown to someone.</div>
+        </div>
+        <div class="example"><div class="de">Ich gebe <span style="color:#7c6fe0">dem</span> Mann das Buch.</div><div class="en">I give the book to the man. (the man receives it)</div></div>
+        <div class="example"><div class="de">Ich fahre <span style="color:#7c6fe0">mit dem</span> Bus.</div><div class="en">I travel by bus. (mit always triggers dative)</div></div>
+        <div class="card"><div class="card-title">Article forms in dative</div>
+          <table><tr><th>Gender</th><th>Definite</th><th>Indefinite</th></tr>
+          <tr><td>Masculine (m)</td><td><strong>dem</strong></td><td><strong>einem</strong></td></tr>
+          <tr><td>Feminine (f)</td><td><strong>der</strong></td><td><strong>einer</strong></td></tr>
+          <tr><td>Neuter (n)</td><td><strong>dem</strong></td><td><strong>einem</strong></td></tr>
+          <tr><td>Plural</td><td><strong>den</strong> + noun gets -n</td><td>—</td></tr></table>
+        </div>
+        <div class="tip"><strong>Dative prepositions to memorise:</strong> aus, bei, mit, nach, seit, von, zu, gegenüber — these ALWAYS trigger dative, no exceptions.</div>
+      </div>
+
+      <div id="cases-gen" class="sub-section">
+        <div class="card">
+          <div class="card-title">Genitive — possession (of / whose)</div>
+          <div class="card-body">Shows ownership. Less common in spoken German (people often use "von + dative" instead) but appears in writing and IGCSE.</div>
+        </div>
+        <div class="example"><div class="de">Das Auto <span style="color:#7c6fe0">des Mannes</span></div><div class="en">The man's car / the car of the man</div></div>
+        <div class="example"><div class="de">Die Tasche <span style="color:#7c6fe0">meiner Mutter</span></div><div class="en">My mother's bag</div></div>
+        <div class="card"><div class="card-title">Article forms in genitive</div>
+          <table><tr><th>Gender</th><th>Definite</th><th>Indefinite</th></tr>
+          <tr><td>Masculine (m)</td><td><strong>des</strong> + noun -(e)s</td><td><strong>eines</strong></td></tr>
+          <tr><td>Feminine (f)</td><td><strong>der</strong></td><td><strong>einer</strong></td></tr>
+          <tr><td>Neuter (n)</td><td><strong>des</strong> + noun -(e)s</td><td><strong>eines</strong></td></tr>
+          <tr><td>Plural</td><td><strong>der</strong></td><td>—</td></tr></table>
+        </div>
+      </div>
+    </div>
+
+    <!-- ABBREVIATIONS -->
+    <div id="sec-abbreviations" class="section">
+      <div class="section-eyebrow">Reference</div>
+      <div class="section-title">Abbreviations</div>
+      <div class="section-subtitle">Shorthand you'll see in grammar books and dictionaries.</div>
+      <div class="card">
+        <table><tr><th>Abbreviation</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td><span class="tag tag-purple">m</span></td><td>masculine (der)</td><td>der Tisch (the table)</td></tr>
+        <tr><td><span class="tag tag-blue">f</span></td><td>feminine (die)</td><td>die Schule (the school)</td></tr>
+        <tr><td><span class="tag tag-green">n</span></td><td>neuter (das)</td><td>das Kind (the child)</td></tr>
+        <tr><td><span class="tag tag-amber">pl</span></td><td>plural</td><td>die Kinder (the children)</td></tr>
+        <tr><td><span class="tag tag-red">nom</span></td><td>nominative</td><td>der Mann</td></tr>
+        <tr><td><span class="tag tag-red">acc</span></td><td>accusative</td><td>den Mann</td></tr>
+        <tr><td><span class="tag tag-red">dat</span></td><td>dative</td><td>dem Mann</td></tr>
+        <tr><td><span class="tag tag-red">gen</span></td><td>genitive</td><td>des Mannes</td></tr>
+        <tr><td><span class="tag tag-purple">inf</span></td><td>infinitive</td><td>gehen, machen, sein</td></tr>
+        <tr><td><span class="tag tag-purple">pp</span></td><td>past participle</td><td>gegangen, gemacht</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <!-- ACCUSATIVE PREPOSITIONS -->
+    <div id="sec-acc-prep" class="section">
+      <div class="section-eyebrow">Cases</div>
+      <div class="section-title">Accusative Prepositions</div>
+      <div class="section-subtitle">These prepositions always trigger the accusative case. No exceptions.</div>
+      <div class="card">
+        <div class="card-title">The accusative prepositions — memorise these as a set</div>
+        <div style="display:flex; gap:8px; flex-wrap:wrap; margin-bottom:1rem;">
+          <span class="tag tag-purple" style="font-size:14px; padding:6px 14px;">durch</span>
+          <span class="tag tag-purple" style="font-size:14px; padding:6px 14px;">für</span>
+          <span class="tag tag-purple" style="font-size:14px; padding:6px 14px;">gegen</span>
+          <span class="tag tag-purple" style="font-size:14px; padding:6px 14px;">ohne</span>
+          <span class="tag tag-purple" style="font-size:14px; padding:6px 14px;">um</span>
+          <span class="tag tag-purple" style="font-size:14px; padding:6px 14px;">bis</span>
+          <span class="tag tag-purple" style="font-size:14px; padding:6px 14px;">entlang</span>
+        </div>
+        <table><tr><th>Preposition</th><th>Meaning</th><th>Example</th><th>Translation</th></tr>
+        <tr><td><strong>durch</strong></td><td>through</td><td>durch den Park</td><td>through the park</td></tr>
+        <tr><td><strong>für</strong></td><td>for</td><td>für meinen Bruder</td><td>for my brother</td></tr>
+        <tr><td><strong>gegen</strong></td><td>against / around (time)</td><td>gegen den Wind</td><td>against the wind</td></tr>
+        <tr><td><strong>ohne</strong></td><td>without</td><td>ohne einen Plan</td><td>without a plan</td></tr>
+        <tr><td><strong>um</strong></td><td>around / at (time)</td><td>um den Tisch</td><td>around the table</td></tr>
+        <tr><td><strong>bis</strong></td><td>until / by</td><td>bis nächsten Montag</td><td>until next Monday</td></tr>
+        <tr><td><strong>entlang</strong></td><td>along</td><td>den Fluss entlang</td><td>along the river</td></tr>
+        </table>
+      </div>
+      <div class="tip"><strong>Mnemonic:</strong> <em>durch, für, gegen, ohne, um</em> — the five core ones. "d-f-g-o-u". Bis and entlang are less common.</div>
+    </div>
+
+    <!-- PAST PARTICIPLE -->
+    <div id="sec-past-participle" class="section">
+      <div class="section-eyebrow">Verbs</div>
+      <div class="section-title">Past Participle</div>
+      <div class="section-subtitle">The past participle is the "done" form of a verb. You need it to form the perfect tense.</div>
+      <div class="card">
+        <div class="card-title">Regular verbs — formula: ge + stem + t</div>
+        <table><tr><th>Infinitive</th><th>Stem</th><th>Past Participle</th><th>Meaning</th></tr>
+        <tr><td>machen</td><td>mach</td><td><strong>ge</strong>mach<strong>t</strong></td><td>done / made</td></tr>
+        <tr><td>spielen</td><td>spiel</td><td><strong>ge</strong>spiel<strong>t</strong></td><td>played</td></tr>
+        <tr><td>kaufen</td><td>kauf</td><td><strong>ge</strong>kauf<strong>t</strong></td><td>bought</td></tr>
+        <tr><td>wohnen</td><td>wohn</td><td><strong>ge</strong>wohn<strong>t</strong></td><td>lived</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Irregular verbs — must memorise (stem changes + -en ending)</div>
+        <table><tr><th>Infinitive</th><th>Past Participle</th><th>Meaning</th></tr>
+        <tr><td>gehen</td><td><strong>ge</strong>gang<strong>en</strong></td><td>gone</td></tr>
+        <tr><td>sehen</td><td><strong>ge</strong>seh<strong>en</strong></td><td>seen</td></tr>
+        <tr><td>essen</td><td><strong>ge</strong>gess<strong>en</strong></td><td>eaten</td></tr>
+        <tr><td>fahren</td><td><strong>ge</strong>fahr<strong>en</strong></td><td>driven / travelled</td></tr>
+        <tr><td>kommen</td><td><strong>ge</strong>komm<strong>en</strong></td><td>come</td></tr>
+        <tr><td>trinken</td><td><strong>ge</strong>trunk<strong>en</strong></td><td>drunk</td></tr>
+        <tr><td>schreiben</td><td><strong>ge</strong>schrieb<strong>en</strong></td><td>written</td></tr>
+        </table>
+      </div>
+      <div class="tip"><strong>Exception — no ge- prefix:</strong> verbs ending in -ieren (studieren → studiert) and verbs with inseparable prefixes (be-, er-, ver-, ent-) never get ge-. E.g. besuchen → besucht, verstehen → verstanden.</div>
+    </div>
+
+    <!-- CONJUGATED REGULAR VERBS -->
+    <div id="sec-conj-regular" class="section">
+      <div class="section-eyebrow">Verbs</div>
+      <div class="section-title">Conjugated Regular Verbs</div>
+      <div class="section-subtitle">Regular (weak) verbs follow a predictable pattern. Learn these endings and you can conjugate almost any regular verb.</div>
+      <div class="card">
+        <div class="card-title">Present tense endings — using <em>machen</em> (to do/make)</div>
+        <table><tr><th>Pronoun</th><th>Ending</th><th>Full form</th><th>English</th></tr>
+        <tr><td>ich</td><td>-e</td><td>mach<strong>e</strong></td><td>I do</td></tr>
+        <tr><td>du</td><td>-st</td><td>mach<strong>st</strong></td><td>you do (informal)</td></tr>
+        <tr class="highlight-row"><td>er/sie/es</td><td>-t</td><td>mach<strong>t</strong></td><td>he/she/it does</td></tr>
+        <tr><td>wir</td><td>-en</td><td>mach<strong>en</strong></td><td>we do</td></tr>
+        <tr><td>ihr</td><td>-t</td><td>mach<strong>t</strong></td><td>you all do</td></tr>
+        <tr><td>sie/Sie</td><td>-en</td><td>mach<strong>en</strong></td><td>they/you (formal) do</td></tr>
+        </table>
+      </div>
+      <div class="tip"><strong>Key rule:</strong> the verb always goes in position 2 in a normal sentence. If something else starts the sentence (e.g. a time phrase), the subject and verb swap: <em>Heute <strong>mache</strong> ich Hausaufgaben.</em></div>
+      <div class="card"><div class="card-title">Stems with -t or -d — add an extra -e- for pronunciation</div>
+        <div class="card-body">arbeiten (to work): du arbeit<strong>e</strong>st, er arbeit<strong>e</strong>t — the extra e makes it pronounceable.</div>
+      </div>
+    </div>
+
+    <!-- SEIN PRESENT -->
+    <div id="sec-sein-present" class="section">
+      <div class="section-eyebrow">Verbs</div>
+      <div class="section-title">Sein — present tense</div>
+      <div class="section-subtitle">Sein (to be) is the most irregular verb in German. It must be memorised.</div>
+      <div class="card">
+        <table><tr><th>Pronoun</th><th>Sein</th><th>English</th></tr>
+        <tr><td>ich</td><td><strong>bin</strong></td><td>I am</td></tr>
+        <tr><td>du</td><td><strong>bist</strong></td><td>you are</td></tr>
+        <tr class="highlight-row"><td>er/sie/es</td><td><strong>ist</strong></td><td>he/she/it is</td></tr>
+        <tr><td>wir</td><td><strong>sind</strong></td><td>we are</td></tr>
+        <tr><td>ihr</td><td><strong>seid</strong></td><td>you all are</td></tr>
+        <tr><td>sie/Sie</td><td><strong>sind</strong></td><td>they/you (formal) are</td></tr>
+        </table>
+      </div>
+      <div class="example"><div class="de">Ich <strong>bin</strong> Schüler. Er <strong>ist</strong> müde. Wir <strong>sind</strong> zu Hause.</div><div class="en">I am a student. He is tired. We are at home.</div></div>
+      <div class="tip"><strong>Sein is also the helper verb</strong> for movement/change-of-state verbs in the perfect tense: <em>Ich <strong>bin</strong> gegangen</em> (I went). See the Perfekt section.</div>
+    </div>
+
+    <!-- HABEN IRREGULAR -->
+    <div id="sec-haben-irreg" class="section">
+      <div class="section-eyebrow">Verbs</div>
+      <div class="section-title">Haben — irregular verb</div>
+      <div class="section-subtitle">Haben (to have) is irregular in the du and er/sie/es forms. It's also the most common helper verb for the perfect tense.</div>
+      <div class="card">
+        <table><tr><th>Pronoun</th><th>Haben</th><th>English</th></tr>
+        <tr><td>ich</td><td><strong>habe</strong></td><td>I have</td></tr>
+        <tr class="highlight-row"><td>du</td><td><strong>hast</strong> ← irregular</td><td>you have</td></tr>
+        <tr class="highlight-row"><td>er/sie/es</td><td><strong>hat</strong> ← irregular</td><td>he/she/it has</td></tr>
+        <tr><td>wir</td><td><strong>haben</strong></td><td>we have</td></tr>
+        <tr><td>ihr</td><td><strong>habt</strong></td><td>you all have</td></tr>
+        <tr><td>sie/Sie</td><td><strong>haben</strong></td><td>they/you (formal) have</td></tr>
+        </table>
+      </div>
+      <div class="example"><div class="de">Ich <strong>habe</strong> einen Hund. Er <strong>hat</strong> keine Zeit.</div><div class="en">I have a dog. He has no time.</div></div>
+      <div class="example"><div class="de">Ich <strong>habe</strong> das Buch <strong>gelesen</strong>.</div><div class="en">I have read / I read the book. (haben as helper in perfect tense)</div></div>
+    </div>
+
+    <!-- PERFEKT TENSE -->
+    <div id="sec-perfekt" class="section">
+      <div class="section-eyebrow">Verbs</div>
+      <div class="section-title">Perfekt Tense</div>
+      <div class="section-subtitle">The most common way to talk about the past in spoken and written German at IGCSE level.</div>
+      <div class="card">
+        <div class="card-title">Formula: helper verb (position 2) + past participle (end of clause)</div>
+        <div class="card-body">Two verbs, two positions. The helper verb is conjugated. The past participle is always at the end.</div>
+      </div>
+      <div class="example"><div class="de">Ich <strong>habe</strong> einen Film <strong>gesehen</strong>.</div><div class="en">I watched a film.</div></div>
+      <div class="example"><div class="de">Wir <strong>sind</strong> nach Berlin <strong>gefahren</strong>.</div><div class="en">We travelled to Berlin.</div></div>
+      <div class="card">
+        <div class="card-title">Haben vs Sein — which helper do you use?</div>
+        <table><tr><th>Use <strong>sein</strong></th><th>Use <strong>haben</strong></th></tr>
+        <tr><td>Movement from A to B: gehen, fahren, fliegen, kommen, laufen</td><td>Everything else</td></tr>
+        <tr><td>Change of state: aufwachen (wake up), sterben (die), werden (become)</td><td>All transitive verbs (verbs with a direct object)</td></tr>
+        <tr><td>sein and bleiben</td><td>haben itself</td></tr>
+        </table>
+      </div>
+      <div class="tip"><strong>Quick test:</strong> if the verb involves physically moving from one place to another, it almost certainly takes sein.</div>
+    </div>
+
+    <!-- COMPARATIVE & SUPERLATIVE -->
+    <div id="sec-comparative" class="section">
+      <div class="section-eyebrow">Adjectives</div>
+      <div class="section-title">Comparative &amp; Superlative</div>
+      <div class="section-subtitle">Used to compare things. "bigger", "fastest", "more interesting" etc.</div>
+      <div class="card">
+        <div class="card-title">Comparative — add -er (+ adjective endings still apply)</div>
+        <table><tr><th>Adjective</th><th>Comparative</th><th>English</th></tr>
+        <tr><td>schnell (fast)</td><td>schnell<strong>er</strong></td><td>faster</td></tr>
+        <tr><td>klein (small)</td><td>klein<strong>er</strong></td><td>smaller</td></tr>
+        <tr><td>interessant</td><td>interessant<strong>er</strong></td><td>more interesting</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Superlative — am + adjective + -sten (predicate) OR der/die/das + adjective + -ste (attributive)</div>
+        <table><tr><th>Adjective</th><th>Superlative (am...)</th><th>English</th></tr>
+        <tr><td>schnell</td><td>am schnell<strong>sten</strong></td><td>the fastest</td></tr>
+        <tr><td>klein</td><td>am klein<strong>sten</strong></td><td>the smallest</td></tr>
+        <tr><td>groß</td><td>am größ<strong>ten</strong></td><td>the biggest</td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Common irregular forms — must memorise</div>
+        <table><tr><th>Base</th><th>Comparative</th><th>Superlative</th></tr>
+        <tr><td>gut (good)</td><td>besser</td><td>am besten</td></tr>
+        <tr><td>viel (much/many)</td><td>mehr</td><td>am meisten</td></tr>
+        <tr><td>hoch (high)</td><td>höher</td><td>am höchsten</td></tr>
+        <tr><td>gern (gladly)</td><td>lieber</td><td>am liebsten</td></tr>
+        </table>
+      </div>
+      <div class="example"><div class="de">Ich esse lieber Pizza als Pasta. Ich esse am liebsten Sushi.</div><div class="en">I prefer eating pizza to pasta. I like eating sushi the most.</div></div>
+      <div class="tip"><strong>als</strong> = than (for comparisons). <em>Er ist größer <strong>als</strong> ich.</em> He is taller than me.</div>
+    </div>
+
+    <!-- POSSESSIVE ADJECTIVES -->
+    <div id="sec-possessive" class="section">
+      <div class="section-eyebrow">Adjectives</div>
+      <div class="section-title">Possessive Adjectives</div>
+      <div class="section-subtitle">My, your, his, her — these change their endings depending on the case and gender of the noun they describe.</div>
+      <div class="card">
+        <div class="card-title">The possessive stems</div>
+        <table><tr><th>English</th><th>Stem</th></tr>
+        <tr><td>my</td><td><strong>mein-</strong></td></tr>
+        <tr><td>your (informal)</td><td><strong>dein-</strong></td></tr>
+        <tr><td>his / its</td><td><strong>sein-</strong></td></tr>
+        <tr><td>her / its</td><td><strong>ihr-</strong></td></tr>
+        <tr><td>our</td><td><strong>unser-</strong></td></tr>
+        <tr><td>your (plural informal)</td><td><strong>euer-</strong></td></tr>
+        <tr><td>their / your (formal)</td><td><strong>ihr- / Ihr-</strong></td></tr>
+        </table>
+      </div>
+      <div class="card">
+        <div class="card-title">Endings — same pattern as "ein" (indefinite article)</div>
+        <table><tr><th>Case</th><th>Masc</th><th>Fem</th><th>Neut</th><th>Plural</th></tr>
+        <tr><td>Nom</td><td>mein</td><td>meine</td><td>mein</td><td>meine</td></tr>
+        <tr><td>Acc</td><td>mein<strong>en</strong></td><td>meine</td><td>mein</td><td>meine</td></tr>
+        <tr><td>Dat</td><td>mein<strong>em</strong></td><td>mein<strong>er</strong></td><td>mein<strong>em</strong></td><td>mein<strong>en</strong></td></tr>
+        <tr><td>Gen</td><td>mein<strong>es</strong></td><td>mein<strong>er</strong></td><td>mein<strong>es</strong></td><td>mein<strong>er</strong></td></tr>
+        </table>
+      </div>
+      <div class="example"><div class="de">Das ist <strong>mein</strong> Bruder. Ich sehe <strong>meinen</strong> Bruder. Ich fahre mit <strong>meinem</strong> Bruder.</div><div class="en">That is my brother. I see my brother. I travel with my brother.</div></div>
+    </div>
+
+    <!-- MODAL INFINITIVE -->
+    <div id="sec-modal-inf" class="section">
+      <div class="section-eyebrow">Modal Verbs</div>
+      <div class="section-title">Modal verbs — with infinitive</div>
+      <div class="section-subtitle">Modal verbs express ability, permission, necessity, or desire. They work with an infinitive kicked to the end of the sentence.</div>
+      <div class="card">
+        <div class="card-title">The 6 modal verbs</div>
+        <table><tr><th>Modal</th><th>Meaning</th><th>ich form</th><th>er/sie/es form</th></tr>
+        <tr><td><strong>können</strong></td><td>can / be able to</td><td>kann</td><td>kann</td></tr>
+        <tr><td><strong>müssen</strong></td><td>must / have to</td><td>muss</td><td>muss</td></tr>
+        <tr><td><strong>wollen</strong></td><td>want to</td><td>will</td><td>will</td></tr>
+        <tr><td><strong>sollen</strong></td><td>should / supposed to</td><td>soll</td><td>soll</td></tr>
+        <tr><td><strong>dürfen</strong></td><td>may / allowed to</td><td>darf</td><td>darf</td></tr>
+        <tr><td><strong>mögen / möchten</strong></td><td>like / would like</td><td>mag / möchte</td><td>mag / möchte</td></tr>
+        </table>
+      </div>
+      <div class="example"><div class="de">Ich <strong>kann</strong> gut Deutsch <strong>sprechen</strong>.</div><div class="en">I can speak German well. (infinitive at end)</div></div>
+      <div class="example"><div class="de">Du <strong>musst</strong> deine Hausaufgaben <strong>machen</strong>.</div><div class="en">You must do your homework.</div></div>
+      <div class="tip"><strong>Note:</strong> ich and er/sie/es forms are identical for all modals — no -t ending on er/sie/es, unlike regular verbs.</div>
+    </div>
+
+    <!-- MODAL IMPERFEKT -->
+    <div id="sec-modal-imperf" class="section">
+      <div class="section-eyebrow">Modal Verbs</div>
+      <div class="section-title">Modal verbs — imperfekt (simple past)</div>
+      <div class="section-subtitle">In the past, modals use the imperfekt (simple past) rather than the perfect tense. This is the preferred form even in spoken German.</div>
+      <div class="card">
+        <div class="card-title">Imperfekt forms — stem changes + regular endings</div>
+        <table><tr><th>Modal</th><th>Imperfekt stem</th><th>ich/er form</th><th>wir/sie form</th></tr>
+        <tr><td>können</td><td>konn-</td><td>konnte</td><td>konnten</td></tr>
+        <tr><td>müssen</td><td>muss-</td><td>musste</td><td>mussten</td></tr>
+        <tr><td>wollen</td><td>woll-</td><td>wollte</td><td>wollten</td></tr>
+        <tr><td>sollen</td><td>soll-</td><td>sollte</td><td>sollten</td></tr>
+        <tr><td>dürfen</td><td>durf-</td><td>durfte</td><td>durften</td></tr>
+        <tr><td>mögen</td><td>moch-</td><td>mochte</td><td>mochten</td></tr>
+        </table>
+      </div>
+      <div class="example"><div class="de">Ich <strong>konnte</strong> nicht kommen.</div><div class="en">I couldn't come.</div></div>
+      <div class="example"><div class="de">Als ich jung war, <strong>musste</strong> ich früh aufstehen.</div><div class="en">When I was young, I had to get up early.</div></div>
+      <div class="tip"><strong>This is a top tip for IGCSE:</strong> using a modal in the imperfekt (e.g. "ich wollte", "ich konnte") is an easy way to get past tense into your writing without needing to form a full perfect tense.</div>
+    </div>
+
+    <!-- CONDITIONAL WERDEN -->
+    <div id="sec-cond-werden" class="section">
+      <div class="section-eyebrow">Conditional</div>
+      <div class="section-title">Conditional — würden + infinitive</div>
+      <div class="section-subtitle">"Would do" — used to talk about hypothetical situations. Structure identical to future tense, but with würde instead of wird.</div>
+      <div class="card">
+        <div class="card-title">Würden conjugation</div>
+        <table><tr><th>Pronoun</th><th>Form</th></tr>
+        <tr><td>ich</td><td><strong>würde</strong></td></tr>
+        <tr><td>du</td><td><strong>würdest</strong></td></tr>
+        <tr><td>er/sie/es</td><td><strong>würde</strong></td></tr>
+        <tr><td>wir</td><td><strong>würden</strong></td></tr>
+        <tr><td>ihr</td><td><strong>würdet</strong></td></tr>
+        <tr><td>sie/Sie</td><td><strong>würden</strong></td></tr>
+        </table>
+      </div>
+      <div class="example"><div class="de">Ich <strong>würde</strong> gern nach Deutschland <strong>fahren</strong>.</div><div class="en">I would like to travel to Germany.</div></div>
+      <div class="example"><div class="de">Das <strong>würde</strong> mir sehr gut <strong>gefallen</strong>.</div><div class="en">I would really like that.</div></div>
+      <div class="tip"><strong>IGCSE writing tip:</strong> "Ich würde gern..." or "Es wäre schön, wenn..." are high-scoring phrases that show conditional usage. Learn them as fixed expressions.</div>
+    </div>
+
+    <!-- CONDITIONAL HABEN SEIN -->
+    <div id="sec-cond-haben-sein" class="section">
+      <div class="section-eyebrow">Conditional</div>
+      <div class="section-title">Conditional — hätte &amp; wäre</div>
+      <div class="section-subtitle">The conditional forms of haben and sein. Used very frequently — worth memorising independently.</div>
+      <div class="card">
+        <div class="card-title">Hätte (would have) and wäre (would be)</div>
+        <table><tr><th>Pronoun</th><th>hätte</th><th>wäre</th></tr>
+        <tr><td>ich</td><td><strong>hätte</strong></td><td><strong>wäre</strong></td></tr>
+        <tr><td>du</td><td>hättest</td><td>wärst</td></tr>
+        <tr><td>er/sie/es</td><td>hätte</td><td>wäre</td></tr>
+        <tr><td>wir</td><td>hätten</td><td>wären</td></tr>
+        <tr><td>sie/Sie</td><td>hätten</td><td>wären</td></tr>
+        </table>
+      </div>
+      <div class="example"><div class="de">Ich <strong>wäre</strong> gern Arzt.</div><div class="en">I would like to be a doctor.</div></div>
+      <div class="example"><div class="de">Es <strong>wäre</strong> besser, wenn...</div><div class="en">It would be better if...</div></div>
+      <div class="example"><div class="de">Ich <strong>hätte</strong> gern ein Eis.</div><div class="en">I would like an ice cream. (polite request)</div></div>
+    </div>
+
+    <!-- CONDITIONAL PERFECT -->
+    <div id="sec-cond-perfect" class="section">
+      <div class="section-eyebrow">Conditional</div>
+      <div class="section-title">Conditional Perfect</div>
+      <div class="section-subtitle">"Would have done" — used for hypothetical past situations that didn't happen.</div>
+      <div class="card">
+        <div class="card-title">Formula: hätte/wäre + past participle at the end</div>
+        <div class="card-body">Same logic as perfect tense, but swap haben/sein for hätte/wäre.</div>
+      </div>
+      <div class="example"><div class="de">Ich <strong>hätte</strong> das nicht <strong>gemacht</strong>.</div><div class="en">I would not have done that.</div></div>
+      <div class="example"><div class="de">Er <strong>wäre</strong> lieber zu Hause <strong>geblieben</strong>.</div><div class="en">He would have preferred to stay at home.</div></div>
+      <div class="card">
+        <div class="card-title">Wenn clauses — the "if only" structure</div>
+        <div class="card-body">Often paired with a wenn clause. Both clauses use conditional perfect.</div>
+      </div>
+      <div class="example"><div class="de">Wenn ich mehr gelernt <strong>hätte</strong>, <strong>hätte</strong> ich die Prüfung bestanden.</div><div class="en">If I had studied more, I would have passed the exam.</div></div>
+      <div class="tip">This structure is advanced — if you can use it accurately in IGCSE writing, it will impress markers and push you to a band 5 for language.</div>
+    </div>
+
+    <!-- MORE CONDITIONAL -->
+    <div id="sec-more-conditional" class="section">
+      <div class="section-eyebrow">Conditional</div>
+      <div class="section-title">More conditional structures</div>
+      <div class="section-subtitle">Common conditional patterns beyond the basics.</div>
+      <div class="card">
+        <div class="card-title">Wenn... dann... (if... then...)</div>
+        <div class="card-body">Wenn triggers verb-to-end in its clause. The main clause follows with verb-first (or verb-second if dann is used explicitly).</div>
+      </div>
+      <div class="example"><div class="de"><strong>Wenn</strong> ich reich wäre, würde ich eine Weltreise <strong>machen</strong>.</div><div class="en">If I were rich, I would travel around the world.</div></div>
+      <div class="example"><div class="de"><strong>Wenn</strong> es billiger wäre, würde ich öfter ins Theater <strong>gehen</strong>.</div><div class="en">If it were cheaper, I would go to the theatre more often.</div></div>
+      <div class="card">
+        <div class="card-title">Modal verbs in conditional — könnte, müsste, sollte, dürfte</div>
+        <table><tr><th>Form</th><th>Meaning</th><th>Example</th></tr>
+        <tr><td><strong>könnte</strong></td><td>could</td><td>Ich könnte dir helfen.</td></tr>
+        <tr><td><strong>müsste</strong></td><td>should / ought to</td><td>Du müsstest mehr schlafen.</td></tr>
+        <tr><td><strong>sollte</strong></td><td>should</td><td>Man sollte mehr Sport treiben.</td></tr>
+        <tr><td><strong>dürfte</strong></td><td>might / would be allowed</td><td>Das dürfte schwierig sein.</td></tr>
+        </table>
+      </div>
+      <div class="tip"><strong>Top IGCSE phrases to use:</strong> "Man könnte argumentieren, dass..." (One could argue that...) and "Es wäre möglich, dass..." (It would be possible that...) — both show conditional and impress markers.</div>
+    </div>
+
+  </main>
+</div>
+
+<button class="mobile-menu-btn" onclick="document.getElementById('sidebar').style.display = document.getElementById('sidebar').style.display === 'block' ? 'none' : 'block'">☰</button>
+
+<script>
+function show(id) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.getElementById('sec-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+function showSub(group, id) {
+  const section = document.getElementById('sec-' + group);
+  section.querySelectorAll('.sub-section').forEach(s => s.classList.remove('active'));
+  section.querySelectorAll('.pill').forEach(p => p.classList.remove('active'));
+  document.getElementById(group + '-' + id).classList.add('active');
+  event.currentTarget.classList.add('active');
+}
+</script>
+</body>
+</html>
